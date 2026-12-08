@@ -1,0 +1,54 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Date {
+private:
+    int year;
+    int month;
+    int day;
+
+public:
+    void input() {
+        cout << "Enter year: ";
+        cin >> year;
+        cout << "Enter month: ";
+        cin >> month;
+        cout << "Enter day: ";
+        cin >> day;
+    }
+
+    bool isLeapYear() {
+        return (year % 4 == 0 && year % 100 != 0) 
+               || year % 400 == 0;
+    }
+
+    string season() {
+        if (month == 12 || month == 1 || month == 2)
+            return "Winter";
+        else if (month >= 3 && month <= 5)
+            return "Spring";
+        else if (month >= 6 && month <= 8)
+            return "Summer";
+        else if (month >= 9 && month <= 11)
+            return "Autumn";
+        else
+            return "Incorrect month";
+    }
+};
+
+int main() {
+    Date date;
+
+    date.input();
+
+    if (date.isLeapYear())
+        cout << "Leap year" << endl;
+    else
+        cout << "Not a leap year" << endl;
+
+    cout << "Season: " << date.season() << endl;
+
+    return 0;
+}
